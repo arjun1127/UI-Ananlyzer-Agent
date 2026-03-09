@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 380px;
+  background: linear-gradient(180deg, #f4f7fb 0%, #eef2f9 100%);
+  color: #0f172a;
+}
+
+.popup-shell {
+  padding: 14px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+h2 {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  color: #334155;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 10px 0 8px;
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.status.idle {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.status.progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tabs-container {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.tabs-header {
+  display: flex;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.tab-btn:hover {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.tab-btn.active {
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
+  background: white;
+}
+
+.tabs-content {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+.tab-panel {
+  display: none;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.content-placeholder {
+  color: #94a3b8;
+  text-align: center;
+  padding-top: 40px;
+  font-style: italic;
+}
+
+/* UI Enhancement Components */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stat-value {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.pill-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.pill {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+}
+
+.pill.tech { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.pill.warn { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+.section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+  margin: 14px 0 6px 0;
+  font-weight: 700;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+/* Design Tokens */
+.color-swatch-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  margin-right: 12px;
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.color-hex {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  flex: 1;
+}
+
+.color-count {
+  font-size: 10px;
+  color: #94a3b8;
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Architecture Tree */
+.tree-node {
+  margin-bottom: 4px;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.tree-indent {
+  display: inline-block;
+  color: #cbd5e1;
+  margin-right: 4px;
+}  
+
+.tree-label {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* 3D Property Grid */
+.prop-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.prop-key {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
+  padding-right: 8px;
+  align-self: flex-start;
+}
+
+.prop-val {
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 500;
+}

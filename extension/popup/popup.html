@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Intelligence Agent</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <h1>UI Intelligence Agent</h1>
+
+      <label for="backendUrl">Backend Endpoint</label>
+      <input
+        id="backendUrl"
+        type="url"
+        placeholder="http://localhost:3000/analyze"
+        autocomplete="off"
+      />
+
+      <button id="analyzeBtn" type="button">Analyze Current Page</button>
+      <p id="status" class="status idle">Ready.</p>
+
+      <div class="tabs-container">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="tab-overview">Overview</button>
+          <button class="tab-btn" data-tab="tab-architecture">Architecture</button>
+          <button class="tab-btn" data-tab="tab-design">Tokens</button>
+          <button class="tab-btn" data-tab="tab-3d">3D Scene</button>
+        </div>
+
+        <div class="tabs-content">
+          <div id="tab-overview" class="tab-panel active">
+            <div id="overview-content" class="content-placeholder">Run analysis to see results...</div>
+          </div>
+          <div id="tab-architecture" class="tab-panel">
+            <div id="architecture-content" class="content-placeholder">No architecture data...</div>
+          </div>
+          <div id="tab-design" class="tab-panel">
+            <div id="design-content" class="content-placeholder">No design tokens detected...</div>
+          </div>
+          <div id="tab-3d" class="tab-panel">
+            <div id="3d-content" class="content-placeholder">No 3D scene detected...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../utils/screenshot.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
